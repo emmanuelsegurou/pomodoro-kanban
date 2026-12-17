@@ -15,29 +15,29 @@ Tokens definidos en `src/styles/tokens.css` para ambos temas:
 
 ### Tema oscuro (`:root`, `[data-theme='dark']`)
 
-- **Fondos**: app `--bg-app: #101716`, superficie `--bg-surface: #172220`, elevado `--bg-elevated: #1f2d2a`, sutil `--bg-subtle: #141e1c`
-- **Texto**: primario `--text-primary: #edf2ee`, secundario `--text-secondary: #95a8a2`
-- **Bordes**: base `--border-color: #2b3e3a`, fuerte `--border-strong: #5b7c73`
-- **Acento**: `--accent: #dbb068`, contraste sobre acento `--accent-contrast: #101716`
-- **Semánticos**: éxito / descanso corto `--success: #62c499`, advertencia / descanso largo `--warning: #e8a260`, peligro `--danger: #f38e88`
+- **Fondos**: app `--bg-app: #0c1312`, superficie `--bg-surface: #131e1c`, elevado `--bg-elevated: #1a2926`, sutil `--bg-subtle: #101918`
+- **Texto**: primario `--text-primary: #f1f5f2`, secundario `--text-secondary: #9bb0aa`
+- **Bordes**: base `--border-color: #253834`, fuerte `--border-strong: #4f7067`
+- **Acento**: `--accent: #e2b463`, contraste sobre acento `--accent-contrast: #0c1312`
+- **Semánticos**: éxito / descanso corto `--success: #5fd3a0`, advertencia / descanso largo `--warning: #f0a85b`, peligro `--danger: #f58b84`
 - **Estados**:
-  - `hover`: `--accent-hover: #e8c27e` en botones primarios; `--border-strong` + `--bg-elevated` / `--bg-subtle` en secundarios y fantasma
+  - `hover`: `--accent-hover: #efc87d` en botones primarios; `--border-strong` + `--bg-elevated` / `--bg-subtle` en secundarios y fantasma
   - `focus`: `outline: 2px solid var(--accent); outline-offset: 2px` mediante `:focus-visible`
   - `disabled`: `opacity: 0.45` (`.btn`, `.pomodoro-btn`) / `opacity: 0.35` (`.btn-icon`), `cursor: not-allowed`
-- **Sombras**: `--shadow-sm: 0 2px 8px rgba(4, 10, 9, 0.25)`, `--shadow-md: 0 12px 32px rgba(4, 10, 9, 0.42)`
+- **Sombras**: `--shadow-sm: 0 2px 6px rgba(3, 8, 7, 0.34), 0 1px 2px rgba(3, 8, 7, 0.24)`, `--shadow-md: 0 16px 36px rgba(2, 7, 6, 0.52), 0 4px 12px rgba(2, 7, 6, 0.32)`
 
 ### Tema claro (`[data-theme='light']`)
 
-- **Fondos**: app `--bg-app: #e7ece9`, superficie `--bg-surface: #f4f7f5`, elevado `--bg-elevated: #ffffff`, sutil `--bg-subtle: #dde5e0`
-- **Texto**: primario `--text-primary: #13201e`, secundario `--text-secondary: #4e645e`
-- **Bordes**: base `--border-color: #c7d3cd`, fuerte `--border-strong: #6e847c`
-- **Acento**: `--accent: #855814`, contraste sobre acento `--accent-contrast: #ffffff`
-- **Semánticos**: éxito `--success: #1c6b4b`, advertencia `--warning: #944d0e`, peligro `--danger: #a9332e`
+- **Fondos**: app `--bg-app: #edf1ef`, superficie `--bg-surface: #f7faf8`, elevado `--bg-elevated: #ffffff`, sutil `--bg-subtle: #e4ebe7`
+- **Texto**: primario `--text-primary: #0f1d1b`, secundario `--text-secondary: #435b55`
+- **Bordes**: base `--border-color: #cbd7d1`, fuerte `--border-strong: #677f77`
+- **Acento**: `--accent: #8a5a10`, contraste sobre acento `--accent-contrast: #ffffff`
+- **Semánticos**: éxito `--success: #186a4a`, advertencia `--warning: #964b0b`, peligro `--danger: #b02e2a`
 - **Estados**:
-  - `hover`: `--accent-hover: #6c460d` en botones primarios; `--border-strong` + `--bg-elevated` / `--bg-subtle` en secundarios
+  - `hover`: `--accent-hover: #6e4609` en botones primarios; `--border-strong` + `--bg-elevated` / `--bg-subtle` en secundarios
   - `focus`: `outline: 2px solid var(--accent); outline-offset: 2px` mediante `:focus-visible`
   - `disabled`: `opacity: 0.45` / `0.35`, `cursor: not-allowed`
-- **Sombras**: `--shadow-sm: 0 2px 8px rgba(19, 32, 30, 0.06)`, `--shadow-md: 0 12px 28px rgba(19, 32, 30, 0.11)`
+- **Sombras**: `--shadow-sm: 0 2px 6px rgba(15, 29, 27, 0.06), 0 1px 2px rgba(15, 29, 27, 0.04)`, `--shadow-md: 0 14px 30px rgba(15, 29, 27, 0.1), 0 3px 10px rgba(15, 29, 27, 0.05)`
 
 ### Radios y curvas compartidas
 
