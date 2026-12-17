@@ -35,25 +35,33 @@ export interface UseStoreResult {
   resetState: (options?: ResetStateOptions) => AppState;
 }
 
+interface StoreSubscription {
+  subscribe: (onStoreChange: () => void) => () => void;
+  getSnapshot: () => AppState;
+}
+
+/**
+ * Crea un adaptador de suscripción con snapshot cacheado para `useSyncExternalStore`.
+ */
+function createStoreSubscription(targetStore: KanbanPomodoroStore): StoreSubscription {
+  let cachedSnapshot: AppState = targetStore.getState();
+
+  return {
+    getSnapshot: (): AppState => cachedSnapshot,
+    subscribe: (onStoreChange: () => void): (() => void) =>
+      targetStore.subscribe((nextState) => {
+        cachedSnapshot = nextState;
+        onStoreChange();
+      })
+  };
+}
+
 /**
  * Suscribe un componente React al store Kanban/Pomodoro con snapshot referencialmente estable.
  */
 export function useStore(targetStore: KanbanPomodoroStore = store): UseStoreResult {
-  // Mantener snapshot cacheado por instancia de store y actualizarlo solo al notificarse cambios.
-  const storeSubscription = useMemo(() => {
-    let cachedSnapshot: AppState = targetStore.getState();
-
-    const getSnapshot = (): AppState => cachedSnapshot;
-
-    const subscribe = (onStoreChange: () => void): (() => void) => {
-      return targetStore.subscribe((nextState) => {
-        cachedSnapshot = nextState;
-        onStoreChange();
-      });
-    };
-
-    return { subscribe, getSnapshot };
-  }, [targetStore]);
+  // Reiniciar el snapshot cacheado cuando cambie la instancia del store y actualizarlo solo en subscribe().
+  const storeSubscription = useMemo(() => createStoreSubscription(targetStore), [targetStore]);
 
   const state = useSyncExternalStore(
     storeSubscription.subscribe,

@@ -150,8 +150,10 @@ describe('ciclo de vida del motor Pomodoro', () => {
     const resumed = engine.start();
     expect(resumed.status).toBe('running');
     expect(resumed.remainingSeconds).toBe(55);
-    nowMs += 2000;
-    timers.tick(2);
+    for (let i = 0; i < 2; i += 1) {
+      nowMs += 1000;
+      timers.tick(1);
+    }
     expect(engine.getState().remainingSeconds).toBe(53);
 
     const resetState = engine.reset();
