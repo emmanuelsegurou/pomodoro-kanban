@@ -11,6 +11,8 @@ html {
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 body {
@@ -19,6 +21,10 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--bg-app);
+  background-image:
+    radial-gradient(ellipse 68% 48% at 10% -6%, rgba(226, 180, 99, 0.085), transparent 62%),
+    radial-gradient(ellipse 58% 52% at 94% 12%, rgba(95, 211, 160, 0.065), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 50% 108%, rgba(31, 61, 54, 0.28), transparent 70%);
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 0.9375rem;
@@ -26,6 +32,36 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+}
+
+[data-theme='light'] body {
+  background-image:
+    radial-gradient(ellipse 68% 48% at 10% -6%, rgba(138, 90, 16, 0.065), transparent 62%),
+    radial-gradient(ellipse 58% 52% at 94% 12%, rgba(24, 106, 74, 0.055), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 50% 108%, rgba(183, 202, 194, 0.22), transparent 70%);
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--border-strong) 70%, transparent);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--border-strong);
 }
 
 h1,
