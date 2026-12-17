@@ -1,0 +1,1798 @@
+/* Estilos modulares mobile-first (320px a 1440px+) usando variables de tokens.css */
+
+/* ==========================================================================
+   1. Tablero Kanban: contenedor, cabecera y métricas
+   ========================================================================== */
+
+#kanban-app,
+.kanban-app {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.kanban-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.9rem;
+  padding: 0.25rem 0 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.kanban-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.kanban-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--text-primary);
+}
+
+.kanban-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.kanban-header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.kanban-metrics,
+.kanban-header-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kanban-metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kanban-metric-pill strong {
+  color: var(--text-primary);
+}
+
+.kanban-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+@media (min-width: 640px) {
+  .kanban-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+/* ==========================================================================
+   2. Botones y controles reutilizables (hover, focus, active, disabled)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  min-height: 2.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color 180ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo),
+    color 180ms var(--ease-out-expo),
+    transform 160ms var(--ease-spring),
+    box-shadow 180ms var(--ease-out-expo);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background-color: var(--bg-elevated);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
+}
+
+.btn-danger {
+  background-color: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--danger) 14%, transparent);
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  min-width: 2rem;
+  min-height: 2rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  transition:
+    background-color 160ms var(--ease-out-expo),
+    border-color 160ms var(--ease-out-expo),
+    color 160ms var(--ease-out-expo),
+    transform 160ms var(--ease-spring);
+}
+
+.btn-icon:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
+}
+
+.btn-icon:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-icon:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.btn-icon:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   3. Barra de búsqueda y filtros del tablero
+   ========================================================================== */
+
+.kanban-toolbar,
+.kanban-filters {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.search-field {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.search-field-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.search-input,
+.filter-select,
+.form-control {
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.85rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  transition:
+    border-color 180ms var(--ease-out-expo),
+    background-color 180ms var(--ease-out-expo),
+    box-shadow 180ms var(--ease-out-expo);
+}
+
+.modal-dialog .form-control {
+  background-color: var(--bg-elevated);
+}
+
+.search-input {
+  padding-left: 2.35rem;
+}
+
+.search-input::placeholder,
+.form-control::placeholder {
+  color: var(--text-secondary);
+}
+
+.search-input:focus,
+.filter-select:focus,
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent);
+  background-color: var(--bg-elevated);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.search-input:focus-visible,
+.filter-select:focus-visible,
+.form-control:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.filter-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.filter-select {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 640px) {
+  .kanban-toolbar,
+  .kanban-filters {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .search-field {
+    flex: 1 1 240px;
+  }
+
+  .filter-select {
+    width: auto;
+    min-width: 150px;
+    flex: 0 1 auto;
+  }
+}
+
+/* ==========================================================================
+   4. Columnas del tablero Kanban
+   ========================================================================== */
+
+.kanban-columns,
+.kanban-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  min-width: 0;
+}
+
+/* En tablets sin sidebar lateral, 3 columnas cómodas */
+@media (min-width: 720px) and (max-width: 960px) {
+  .kanban-columns,
+  .kanban-board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* En escritorio estrecho con sidebar (961px-1239px), 2 columnas antes de pasar a 3 */
+@media (min-width: 1080px) and (max-width: 1239px) {
+  .kanban-columns,
+  .kanban-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* En escritorio amplio (1240px-1440px+), 3 columnas lado a lado */
+@media (min-width: 1240px) {
+  .kanban-columns,
+  .kanban-board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+}
+
+.kanban-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-top-width: 2px;
+  border-radius: var(--radius-lg);
+  min-height: 220px;
+}
+
+@media (min-width: 1240px) {
+  .kanban-column {
+    min-height: 440px;
+  }
+}
+
+.kanban-column[data-status='todo'],
+.kanban-column--todo {
+  border-top-color: var(--text-secondary);
+}
+
+.kanban-column[data-status='in-progress'],
+.kanban-column--in-progress {
+  border-top-color: var(--warning);
+}
+
+.kanban-column[data-status='done'],
+.kanban-column--done {
+  border-top-color: var(--success);
+}
+
+.kanban-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.kanban-column-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.column-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.column-dot--todo {
+  background-color: var(--text-secondary);
+}
+
+.column-dot--in-progress {
+  background-color: var(--warning);
+}
+
+.column-dot--done {
+  background-color: var(--success);
+}
+
+.kanban-column-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.kanban-column-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.65rem;
+  height: 1.55rem;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.kanban-column-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.8rem;
+  flex: 1 1 auto;
+  min-height: 140px;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  transition:
+    background-color 180ms var(--ease-out-expo),
+    box-shadow 180ms var(--ease-out-expo);
+}
+
+@media (min-width: 1240px) {
+  .kanban-column-body {
+    min-height: 340px;
+  }
+}
+
+.kanban-column.is-drag-over .kanban-column-body,
+.kanban-column-body.is-drag-over {
+  background-color: color-mix(in srgb, var(--accent) 8%, var(--bg-subtle));
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.kanban-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem 0.85rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  margin: auto 0;
+}
+
+/* ==========================================================================
+   5. Tarjetas de tarea (.task-card)
+   ========================================================================== */
+
+.task-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.85rem 0.9rem 0.8rem 1rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  cursor: grab;
+  transition:
+    transform 200ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo),
+    box-shadow 200ms var(--ease-out-expo),
+    opacity 180ms var(--ease-out-expo);
+}
+
+/* Indicador lateral por prioridad */
+.task-card[data-priority='high'],
+.task-card--high {
+  border-left-color: var(--danger);
+}
+
+.task-card[data-priority='medium'],
+.task-card--medium {
+  border-left-color: var(--warning);
+}
+
+.task-card[data-priority='low'],
+.task-card--low {
+  border-left-color: var(--success);
+}
+
+.task-card:hover {
+  border-top-color: var(--border-strong);
+  border-right-color: var(--border-strong);
+  border-bottom-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Estado de arrastre y destino de suelta */
+.task-card.is-dragging {
+  opacity: 0.65;
+  transform: rotate(1.2deg) scale(1.01);
+  box-shadow: var(--shadow-md);
+  cursor: grabbing;
+}
+
+.task-card.is-drop-before {
+  box-shadow:
+    0 -3px 0 0 var(--accent),
+    var(--shadow-sm);
+}
+
+.task-card.is-drop-after {
+  box-shadow:
+    0 3px 0 0 var(--accent),
+    var(--shadow-sm);
+}
+
+/* Estado activo vinculado al Pomodoro */
+.task-card.is-active-focus,
+.task-card.is-active {
+  border-top-color: var(--accent);
+  border-right-color: var(--accent);
+  border-bottom-color: var(--accent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent),
+    var(--shadow-sm);
+}
+
+.task-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.task-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.priority-badge--low {
+  background-color: color-mix(in srgb, var(--success) 15%, transparent);
+  color: var(--success);
+}
+
+.priority-badge--medium {
+  background-color: color-mix(in srgb, var(--warning) 16%, transparent);
+  color: var(--warning);
+}
+
+.priority-badge--high {
+  background-color: color-mix(in srgb, var(--danger) 16%, transparent);
+  color: var(--danger);
+}
+
+.focus-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background-color: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+}
+
+.pomodoro-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.task-card-title {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.task-card-desc {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.task-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+
+.task-move-group,
+.task-manage-group {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.btn-focus-toggle.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn-delete-card:hover:not(:disabled) {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ==========================================================================
+   6. Barra lateral Pomodoro (#pomodoro-sidebar-root / .pomodoro-sidebar)
+   ========================================================================== */
+
+#pomodoro-sidebar-root,
+.pomodoro-sidebar {
+  min-width: 0;
+  width: 100%;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+@media (min-width: 961px) {
+  #pomodoro-sidebar-root,
+  .pomodoro-sidebar {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+.pomodoro-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 480px) {
+  .pomodoro-panel {
+    padding: 1.25rem;
+  }
+}
+
+.pomodoro-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pomodoro-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pomodoro-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pomodoro-settings-btn {
+  padding: 0.35rem 0.65rem;
+  min-height: 2rem;
+  font-size: 0.78rem;
+}
+
+.pomodoro-title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.pomodoro-cycle-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 0.18rem 0.6rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pomodoro-alert-banner {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--success);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--success);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.75rem;
+}
+
+/* Pestañas de modo */
+.pomodoro-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.25rem;
+}
+
+.pomodoro-mode-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.48rem 0.35rem;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  transition:
+    background-color 200ms var(--ease-out-expo),
+    color 200ms var(--ease-out-expo);
+}
+
+.pomodoro-mode-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+
+.pomodoro-mode-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pomodoro-mode-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.pomodoro-mode-btn.is-active,
+.pomodoro-mode-btn[aria-selected='true'] {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Tarjeta del reloj y progreso */
+.pomodoro-timer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 0.9rem;
+  transition:
+    border-color 250ms var(--ease-out-expo),
+    box-shadow 250ms var(--ease-out-expo);
+}
+
+.pomodoro-timer-card[data-status='running'] {
+  border-color: var(--border-strong);
+}
+
+.pomodoro-timer-card.is-pulsing {
+  animation: pomodoro-pulse 0.8s ease-in-out 3;
+}
+
+@keyframes pomodoro-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: 0 0 0 4px var(--success);
+  }
+}
+
+.pomodoro-ring-wrap {
+  position: relative;
+  width: min(224px, 100%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.pomodoro-focus-halo {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+  transition:
+    opacity 400ms var(--ease-out-expo),
+    transform 400ms var(--ease-out-expo);
+}
+
+.pomodoro-timer-card[data-mode='shortBreak'] .pomodoro-focus-halo {
+  background: radial-gradient(circle, var(--success) 0%, transparent 70%);
+}
+
+.pomodoro-timer-card[data-mode='longBreak'] .pomodoro-focus-halo {
+  background: radial-gradient(circle, var(--warning) 0%, transparent 70%);
+}
+
+.pomodoro-timer-card[data-status='running'] .pomodoro-focus-halo {
+  opacity: 0.14;
+  transform: scale(1);
+  animation: pomodoro-halo-breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes pomodoro-halo-breathe {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.2;
+    transform: scale(1.03);
+  }
+}
+
+.pomodoro-ring {
+  width: 100%;
+  height: 100%;
+  max-width: 224px;
+  max-height: 224px;
+  transform: rotate(-90deg);
+}
+
+.pomodoro-dial-tick {
+  stroke: var(--border-color);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.pomodoro-dial-tick.is-major {
+  stroke: var(--border-strong);
+  stroke-width: 1.75;
+  opacity: 1;
+}
+
+.pomodoro-ring-track {
+  fill: none;
+  stroke: var(--bg-subtle);
+  stroke-width: 7;
+}
+
+.pomodoro-ring-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition:
+    stroke-dashoffset 350ms linear,
+    stroke 250ms var(--ease-out-expo);
+}
+
+.pomodoro-ring-orb {
+  fill: var(--accent-hover);
+  stroke: var(--bg-elevated);
+  stroke-width: 2;
+  transition:
+    cx 350ms linear,
+    cy 350ms linear,
+    fill 250ms var(--ease-out-expo);
+}
+
+.pomodoro-timer-card[data-mode='shortBreak'] .pomodoro-ring-progress {
+  stroke: var(--success);
+}
+
+.pomodoro-timer-card[data-mode='shortBreak'] .pomodoro-ring-orb {
+  fill: var(--success);
+}
+
+.pomodoro-timer-card[data-mode='longBreak'] .pomodoro-ring-progress {
+  stroke: var(--warning);
+}
+
+.pomodoro-timer-card[data-mode='longBreak'] .pomodoro-ring-orb {
+  fill: var(--warning);
+}
+
+.pomodoro-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.pomodoro-mode-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.pomodoro-time {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 9vw, 3.15rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.pomodoro-status-text {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Barra de progreso lineal accesible */
+.pomodoro-progress {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pomodoro-progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.pomodoro-progress-fill {
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: 999px;
+  transition:
+    width 300ms var(--ease-out-expo),
+    background-color 200ms var(--ease-out-expo);
+}
+
+.pomodoro-timer-card[data-mode='shortBreak'] .pomodoro-progress-fill {
+  background-color: var(--success);
+}
+
+.pomodoro-timer-card[data-mode='longBreak'] .pomodoro-progress-fill {
+  background-color: var(--warning);
+}
+
+/* Controles del temporizador */
+.pomodoro-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.pomodoro-btn {
+  appearance: none;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.55rem 0.85rem;
+  min-height: 2.35rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition:
+    background-color 200ms var(--ease-out-expo),
+    border-color 200ms var(--ease-out-expo),
+    color 200ms var(--ease-out-expo),
+    transform 150ms var(--ease-out-expo);
+}
+
+.pomodoro-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pomodoro-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.pomodoro-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pomodoro-btn-primary {
+  flex: 1 1 110px;
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.pomodoro-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.pomodoro-btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.pomodoro-btn-secondary:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
+}
+
+.pomodoro-btn-ghost {
+  background-color: transparent;
+  color: var(--text-secondary);
+}
+
+.pomodoro-btn-ghost:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
+}
+
+/* Leyenda visible de atajos de teclado */
+.pomodoro-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.75rem;
+  width: 100%;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.pomodoro-shortcut-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.pomodoro-shortcut-key,
+.pomodoro-shortcuts kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem 0.4rem;
+  min-width: 1.45rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Bloque de tarea activa vinculada */
+.pomodoro-active-card,
+.pomodoro-active-empty {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.875rem;
+}
+
+.pomodoro-active-empty {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.pomodoro-active-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.pomodoro-active-kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.pomodoro-active-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pomodoro-active-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pomodoro-active-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pomodoro-clear-focus {
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.55rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition:
+    color 150ms var(--ease-out-expo),
+    border-color 150ms var(--ease-out-expo);
+}
+
+.pomodoro-clear-focus:hover:not(:disabled) {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.pomodoro-clear-focus:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   7. Historial de sesiones y métricas (.session-history)
+   ========================================================================== */
+
+.session-history,
+.pomodoro-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.session-history-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.session-history-title,
+.pomodoro-section-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.session-history-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.session-history-filter-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color 180ms var(--ease-out-expo),
+    color 180ms var(--ease-out-expo);
+}
+
+.session-history-filter-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+
+.session-history-filter-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.session-history-filter-btn.is-active,
+.session-history-filter-btn[aria-pressed='true'] {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.session-history-stats,
+.pomodoro-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.session-history-stat,
+.pomodoro-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.35rem;
+  text-align: center;
+  min-width: 0;
+}
+
+.session-history-stat-value,
+.pomodoro-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.session-history-stat-label,
+.pomodoro-stat-label {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.session-history-goal,
+.pomodoro-goal-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.75rem;
+}
+
+.session-history-goal-header,
+.pomodoro-goal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.session-history-goal-track,
+.pomodoro-goal-track {
+  height: 7px;
+  background-color: var(--bg-surface);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.session-history-goal-fill,
+.pomodoro-goal-fill {
+  height: 100%;
+  background-color: var(--success);
+  border-radius: 999px;
+  transition: width 300ms var(--ease-out-expo);
+}
+
+.session-history-list-wrap,
+.pomodoro-sessions-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.session-history-subtitle,
+.pomodoro-subtitle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.session-history-list,
+.pomodoro-session-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.session-history-item,
+.pomodoro-session-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.5rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.45rem 0.6rem;
+  font-size: 0.75rem;
+  min-width: 0;
+}
+
+.session-history-badge,
+.pomodoro-session-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.session-history-badge[data-mode='shortBreak'],
+.pomodoro-session-badge[data-mode='shortBreak'] {
+  color: var(--success);
+}
+
+.session-history-badge[data-mode='longBreak'],
+.pomodoro-session-badge[data-mode='longBreak'] {
+  color: var(--warning);
+}
+
+.session-history-task,
+.pomodoro-session-task {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.session-history-meta,
+.pomodoro-session-meta {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.session-history-empty,
+.pomodoro-session-empty {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  background-color: var(--bg-subtle);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.65rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   8. Diálogos modales (.modal-backdrop / .modal-dialog) — TaskModal y SettingsModal
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem;
+  background-color: rgba(8, 14, 13, 0.72);
+  backdrop-filter: blur(5px);
+  overflow-y: auto;
+  animation: modal-backdrop-in 200ms var(--ease-out-expo) both;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100dvh - 1.75rem);
+  overflow-y: auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: modal-dialog-in 220ms var(--ease-spring) both;
+}
+
+@media (min-width: 640px) {
+  .modal-backdrop {
+    padding: 1.25rem;
+  }
+
+  .modal-dialog {
+    padding: 1.5rem;
+  }
+}
+
+@keyframes modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.modal-form,
+.task-form,
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  .form-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.form-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-hint {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.form-checkbox input[type='checkbox'] {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.form-error {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.settings-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.settings-notification-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.settings-permission-btn {
+  align-self: flex-start;
+}
+
+.settings-permission-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.modal-footer-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   9. Notificaciones Toast (#toast-container / .toast-container)
+   ========================================================================== */
+
+#toast-container,
+.toast-container {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: calc(100vw - 1.5rem);
+  pointer-events: none;
+}
+
+@media (min-width: 480px) {
+  #toast-container,
+  .toast-container {
+    left: auto;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    width: 100%;
+    max-width: 360px;
+  }
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.95rem;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  animation: toast-in 240ms var(--ease-spring) forwards;
+}
+
+.toast.is-leaving {
+  animation: toast-out 200ms var(--ease-out-expo) forwards;
+}
+
+.toast--info {
+  border-left-color: var(--accent);
+}
+
+.toast--success {
+  border-left-color: var(--success);
+}
+
+.toast--warning {
+  border-left-color: var(--warning);
+}
+
+.toast--error {
+  border-left-color: var(--danger);
+}
+
+.toast-message {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.toast-close {
+  flex-shrink: 0;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+
+/* ==========================================================================
+   10. Accesibilidad: movimiento reducido
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn-icon,
+  .search-input,
+  .filter-select,
+  .form-control,
+  .kanban-column-body,
+  .task-card,
+  .pomodoro-mode-btn,
+  .pomodoro-timer-card,
+  .pomodoro-focus-halo,
+  .pomodoro-ring-progress,
+  .pomodoro-ring-orb,
+  .pomodoro-progress-fill,
+  .pomodoro-btn,
+  .pomodoro-clear-focus,
+  .session-history-filter-btn,
+  .session-history-goal-fill,
+  .pomodoro-goal-fill,
+  .modal-backdrop,
+  .modal-dialog,
+  .toast {
+    transition: none;
+    animation: none;
+    transform: none;
+  }
+}
