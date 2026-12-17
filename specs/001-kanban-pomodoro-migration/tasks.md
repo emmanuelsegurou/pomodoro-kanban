@@ -25,11 +25,11 @@ description: "Lista de tareas ordenada por dependencias para la migración Table
 
 **Purpose**: Inicialización del proyecto React + Vite + TypeScript estricto, calidad de código, pruebas y tokens CSS base.
 
-- [ ] T001 Inicializar proyecto React 19 + Vite + TypeScript en `package.json` con `react` y `react-dom` como únicas dependencias de producción y scripts `dev`, `build`, `preview`, `test`, `lint`, `format` y `format:check`
-- [ ] T002 Configurar TypeScript en modo estricto (`strict: true`, `noUncheckedIndexedAccess: true`, `noImplicitAny: true`) en `tsconfig.json` y crear configuración de build en `vite.config.ts`
-- [ ] T003 [P] Configurar Vitest en entorno `node` para pruebas unitarias de lógica pura en `vitest.config.ts`
-- [ ] T004 [P] Configurar ESLint flat config prohibiendo `@typescript-eslint/no-explicit-any` y `console.log` en `eslint.config.js`, junto con formato consistente en `.prettierrc`
-- [ ] T005 [P] Crear documento HTML base en `index.html` (`lang="es"`, `data-theme="dark"`, fuentes) y definir variables CSS de tema en `src/styles/tokens.css` preservando los tokens y valores de `C:\Proyectos_software\Prueba Swarm\CONTRACT.md`
+- [X] T001 Inicializar proyecto React 19 + Vite + TypeScript en `package.json` con `react` y `react-dom` como únicas dependencias de producción y scripts `dev`, `build`, `preview`, `test`, `lint`, `format` y `format:check`
+- [X] T002 Configurar TypeScript en modo estricto (`strict: true`, `noUncheckedIndexedAccess: true`, `noImplicitAny: true`) en `tsconfig.json` y crear configuración de build en `vite.config.ts`
+- [X] T003 [P] Configurar Vitest en entorno `node` para pruebas unitarias de lógica pura en `vitest.config.ts`
+- [X] T004 [P] Configurar ESLint flat config prohibiendo `@typescript-eslint/no-explicit-any` y `console.log` en `eslint.config.js`, junto con formato consistente en `.prettierrc`
+- [X] T005 [P] Crear documento HTML base en `index.html` (`lang="es"`, `data-theme="dark"`, fuentes) y definir variables CSS de tema en `src/styles/tokens.css` preservando los tokens y valores de `C:\Proyectos_software\Prueba Swarm\CONTRACT.md`
 
 **Checkpoint Fase 1**: El proyecto compila la configuración base, `lint` y `test` responden sin errores de configuración.
 
