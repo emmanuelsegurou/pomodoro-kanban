@@ -120,7 +120,7 @@ Como usuario en dispositivos móviles o de escritorio y revisor del taller, quie
 - **Permiso de notificaciones denegado o revocado**: si el usuario rechaza o revoca permisos del sistema, la preferencia no bloquea la sesión y el aviso visual integrado en pantalla sigue informando la finalización.
 - **Eliminación de tarea activa**: eliminar la tarea vinculada al temporizador mientras corre o está pausado limpia la referencia activa sin detener erróneamente la cuenta regresiva ni fallar al completar la sesión (registrando la sesión con tarea `null`).
 - **Atajos de teclado dentro de formularios**: pulsar `Espacio` o `R` mientras el foco se encuentra en campos de entrada, áreas de texto, selectores o diálogos de edición de texto no debe iniciar, pausar ni reiniciar el temporizador.
-- **Edición de duraciones en caliente**: cambiar la duración de un modo mientras el temporizador está pausado o en reposo en ese modo debe actualizar coherentemente el tiempo disponible o aplicarse de forma predecible sin corromper la sesión en marcha.
+- **Edición de duraciones en caliente**: cambiar la duración de un modo actualiza el tiempo restante inmediatamente solo cuando el temporizador está en reposo (`idle`); si la sesión está en curso o pausada, conserva el tiempo de la sesión activa y aplica la nueva duración al reiniciar o iniciar el siguiente ciclo.
 - **Entradas inválidas en tareas o configuración**: títulos vacíos o compuestos solo por espacios, estimaciones menores a 1 o parámetros numéricos fuera de límites válidos deben rechazarse con retroalimentación accesible clara.
 
 ## Requirements *(mandatory)*

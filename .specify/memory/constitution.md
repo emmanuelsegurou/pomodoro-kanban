@@ -1,20 +1,3 @@
-<!--
-Sync Impact Report
-- Version change: template (unversioned) -> 1.0.0
-- Modified principles:
-  - Template Principle 1 -> I. Read-Only Legacy Reference & Contract Preservation
-  - Template Principle 2 -> II. Modular Architecture & Strict Separation of Concerns
-  - Template Principle 3 -> III. Accessibility-First (WCAG 2.1 AA — NON-NEGOTIABLE)
-  - Template Principle 4 -> IV. Resilient Timer, Audio & Notification Behavior
-  - Template Principle 5 -> V. Zero-Bloat Dependencies & Performance Discipline
-  - (Added) -> VI. Test-Driven Verification & Workshop Deliverable Compliance
-- Added sections:
-  - Technical & Migration Constraints
-  - Development Workflow & Quality Gates
-- Removed sections: None
-- Follow-up TODOs: None (all template placeholders resolved; remove this temporary Sync Impact Report comment before committing if desired)
--->
-
 # PomodoroKanban Constitution
 
 ## Core Principles
