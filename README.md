@@ -2,6 +2,9 @@
 
 Aplicación web SPA que integra un **tablero Kanban de tres columnas** (_Por hacer_, _En progreso_, _Hecho_) con un **temporizador Pomodoro** vinculado a tareas, historial de sesiones, métricas diarias, alertas sonoras/visuales, temas claro y oscuro, y soporte completo de accesibilidad **WCAG 2.1 AA**.
 
+- **Sitio publicado (HTTPS):** https://emmanuelsegurou.github.io/pomodoro-kanban/
+- **Repositorio en GitHub:** https://github.com/emmanuelsegurou/pomodoro-kanban
+
 El proyecto es una migración modular hacia **React + Vite + TypeScript estricto** manteniendo compatibilidad total con el esquema de persistencia local `kanban_pomodoro_v1` definido en el proyecto de referencia.
 
 ---
@@ -120,9 +123,8 @@ npm run preview
 
 La carpeta `dist/` generada por `npm run build` contiene archivos estáticos listos para servirse por HTTPS en cualquiera de las plataformas recomendadas:
 
-1. **GitHub Pages**:
-   - Configura `base` en `vite.config.ts` si el repositorio no se publica en la raíz del dominio (por ejemplo `base: '/<nombre-repo>/'`).
-   - Publica el contenido de `dist/` mediante GitHub Actions (`actions/upload-pages-artifact` + `actions/deploy-pages`) con HTTPS habilitado en _Settings → Pages_.
+1. **GitHub Pages (activo en este repositorio)**:
+   - El workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) compila automáticamente con `--base="/${{ github.event.repository.name }}/"`, ejecuta pruebas, lint y formato, y publica `dist/` mediante `actions/upload-pages-artifact` + `actions/deploy-pages` con HTTPS habilitado en **https://emmanuelsegurou.github.io/pomodoro-kanban/**.
 2. **Vercel**:
    - Conecta el repositorio en Vercel; detectará Vite automáticamente (`Build Command: npm run build`, `Output Directory: dist`) y asignará un dominio `https://*.vercel.app`.
 3. **Cloudflare Pages**:
